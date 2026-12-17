@@ -62,7 +62,7 @@ export async function GET(
         flexDirection: "column",
         padding: "48px 48px 0 48px",
         background:
-          "radial-gradient(1200px 600px at 20% 0%, #1e293b 0%, #09090b 55%, #000 100%)",
+          "radial-gradient(1200px 600px at 20% 0%, #1c1c1a 0%, #09090b 55%, #000 100%)",
         color: "white",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
@@ -94,7 +94,7 @@ export async function GET(
                 width: 44,
                 height: 44,
                 borderRadius: 10,
-                background: "linear-gradient(135deg, #fff 0%, #94a3b8 100%)",
+                background: "linear-gradient(135deg, #fff 0%, #a3a19a 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -120,7 +120,7 @@ export async function GET(
             style={{
               display: "flex",
               fontSize: 22,
-              color: "#64748b",
+              color: "#76746d",
               marginLeft: 4,
             }}
           >
@@ -131,7 +131,7 @@ export async function GET(
           style={{
             display: "flex",
             fontSize: 20,
-            color: "#64748b",
+            color: "#76746d",
             fontFamily: "monospace",
           }}
         >
@@ -221,7 +221,7 @@ export async function GET(
             style={{
               fontFamily: "monospace",
               fontSize: "18px",
-              color: "#cbd5e1",
+              color: "#d6d4cd",
               flexGrow: 1,
               display: "flex",
             }}
@@ -258,7 +258,7 @@ export async function GET(
                 fontFamily: "monospace",
                 textTransform: "uppercase",
                 letterSpacing: "0.15em",
-                color: "#94a3b8",
+                color: "#a3a19a",
                 marginBottom: "16px",
                 display: "flex",
               }}
@@ -287,7 +287,7 @@ export async function GET(
             <div
               style={{
                 fontSize: "26px",
-                color: "#94a3b8",
+                color: "#a3a19a",
                 lineHeight: 1.4,
                 maxWidth: "580px",
                 display: "flex",
@@ -341,7 +341,7 @@ export async function GET(
                       <span
                         style={{
                           display: "flex",
-                          color: "#cbd5e1",
+                          color: "#d6d4cd",
                           fontSize: "24px",
                           paddingLeft: heading.depth > 2 ? "12px" : "0px",
                         }}
@@ -389,13 +389,13 @@ export async function GET(
                     gap: "12px",
                     fontFamily: "monospace",
                     fontSize: "22px",
-                    color: "#cbd5e1",
+                    color: "#d6d4cd",
                   }}
                 >
                   <div
                     style={{
                       display: "flex",
-                      color: "#94a3b8",
+                      color: "#a3a19a",
                       fontSize: "20px",
                       marginBottom: 8,
                     }}
@@ -419,7 +419,7 @@ export async function GET(
                         <span
                           style={{
                             display: "flex",
-                            color: isCurrent ? "white" : "#64748b",
+                            color: isCurrent ? "white" : "#76746d",
                             fontSize: "24px",
                           }}
                         >
@@ -428,7 +428,7 @@ export async function GET(
                         <span
                           style={{
                             display: "flex",
-                            color: isCurrent ? "white" : "#cbd5e1",
+                            color: isCurrent ? "white" : "#d6d4cd",
                             fontWeight: isCurrent ? "bold" : "normal",
                             fontSize: "22px",
                             overflow: "hidden",

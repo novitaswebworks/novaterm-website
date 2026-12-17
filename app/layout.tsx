@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, Geist_Mono } from "next/font/google"
+import { ViewTransition } from "react"
+import { Instrument_Sans, Instrument_Serif, Geist_Mono } from "next/font/google"
 
 import { BackgroundWaves } from "@/components/site/background-waves"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -9,7 +10,14 @@ import { Analytics } from "@vercel/analytics/next"
 import MouseEffects from "@/components/originkit/ui/clickeffects"
 import "./globals.css"
 
-const fontSans = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans" })
+const fontSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" })
+
+const fontSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -116,8 +124,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#080c14" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0b" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -160,6 +168,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         fontMono.variable,
+        fontSerif.variable,
         "font-sans",
         fontSans.variable
       )}
@@ -177,7 +186,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider defaultTheme="dark">
           <BackgroundWaves />
-          {children}
+          <ViewTransition>{children}</ViewTransition>
           <div className="pointer-events-none fixed inset-0 z-50 text-primary">
             <MouseEffects interactionMode="sniper" color="var(--primary)" showLabel={false} />
           </div>

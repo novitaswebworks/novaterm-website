@@ -1,10 +1,9 @@
-import { GithubIcon, RssIcon, Tag01Icon } from "@hugeicons/core-free-icons"
+import { GithubIcon, RssIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageHero, PageShell } from "@/components/site/page-shell"
-import { Button } from "@/components/ui/button"
 import { CHANGELOG, type ChangeKind } from "@/lib/changelog"
 import { SITE, VERSION } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -30,12 +29,9 @@ export const metadata: Metadata = {
 }
 
 const kindStyles: Record<ChangeKind, string> = {
-  Added:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 dark:text-emerald-300",
-  Changed:
-    "border-sky-500/30 bg-sky-500/10 text-sky-300 dark:text-sky-300",
-  Fixed:
-    "border-amber-500/30 bg-amber-500/10 text-amber-300 dark:text-amber-300",
+  Added: "text-emerald-700 dark:text-emerald-300",
+  Changed: "text-sky-700 dark:text-sky-300",
+  Fixed: "text-amber-700 dark:text-amber-300",
 }
 
 export default function ChangelogPage() {
@@ -61,107 +57,71 @@ export default function ChangelogPage() {
         }
       />
 
-      <div className="mx-auto mb-10 flex max-w-3xl flex-wrap items-center justify-center gap-3 px-4 sm:px-6">
-        <Button asChild variant="outline" size="sm" className="rounded-full">
-          <Link
-            href={SITE.githubReleases}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <HugeiconsIcon icon={GithubIcon} strokeWidth={2} />
-            GitHub Releases
-          </Link>
-        </Button>
-        <Button asChild variant="ghost" size="sm" className="rounded-full">
-          <Link
-            href={`${SITE.github}/blob/main/CHANGELOG.md`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <HugeiconsIcon icon={RssIcon} strokeWidth={2} />
-            Source CHANGELOG.md
-          </Link>
-        </Button>
+      <div className="mx-auto mb-6 flex max-w-6xl flex-wrap gap-3 px-4 sm:px-6">
+        <Link href={SITE.githubReleases} target="_blank" rel="noreferrer" className="vesper-btn-ghost">
+          <HugeiconsIcon icon={GithubIcon} strokeWidth={1.8} className="mr-2 size-[18px]" />
+          GitHub Releases
+        </Link>
+        <Link href={`${SITE.github}/blob/main/CHANGELOG.md`} target="_blank" rel="noreferrer" className="vesper-btn-ghost">
+          <HugeiconsIcon icon={RssIcon} strokeWidth={1.8} className="mr-2 size-[18px]" />
+          CHANGELOG.md
+        </Link>
       </div>
 
-      <section className="relative pb-28">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <ol className="relative space-y-10 border-l border-border/60 pl-8 sm:pl-10">
-            {entries.map((entry, idx) => {
-              const isLatest = idx === 0
-              return (
-                <li key={`${entry.version}-${idx}`} className="relative">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute -left-[37px] flex size-5 items-center justify-center rounded-full border bg-background sm:-left-[45px]",
-                      isLatest
-                        ? "border-foreground/70 shadow-[0_0_0_4px_color-mix(in_srgb,var(--foreground)_8%,transparent)]"
-                        : "border-border"
-                    )}
-                  >
-                    <HugeiconsIcon
-                      icon={Tag01Icon}
-                      className="size-2.5"
-                      strokeWidth={2.4}
-                    />
-                  </span>
-
-                  <div className="rounded-2xl border border-border/60 bg-card/40 p-6 backdrop-blur-sm sm:p-7">
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h2 className="font-mono text-xl font-semibold tracking-tight">
-                        v{entry.version}
-                      </h2>
-                      {entry.date ? (
-                        <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
-                          {entry.date}
-                        </span>
-                      ) : null}
+      <section className="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
+        <ol>
+          {entries.map((entry, idx) => {
+            const isLatest = idx === 0
+            return (
+              <li
+                key={`${entry.version}-${idx}`}
+                className="grid gap-6 border-b border-border/60 py-12 lg:grid-cols-12 lg:gap-10"
+              >
+                <div className="lg:col-span-4">
+                  <div className="lg:sticky lg:top-28">
+                    <h2 className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
+                      v{entry.version}
+                    </h2>
+                    <div className="mt-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                      {entry.date ? <time dateTime={entry.date}>{entry.date}</time> : null}
                       {isLatest ? (
-                        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] tracking-wider text-emerald-300 uppercase">
+                        <span className="flex items-center gap-1.5 text-primary">
+                          <span className="size-1.5 rounded-full bg-primary" />
                           Latest
                         </span>
                       ) : null}
                     </div>
-
-                    {entry.highlight ? (
-                      <p className="mt-2 text-base text-foreground/85 sm:text-lg">
-                        {entry.highlight}
-                      </p>
-                    ) : null}
-
-                    <div className="mt-5 space-y-5">
-                      {entry.groups.map((g) => (
-                        <div key={g.kind}>
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={cn(
-                                "rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase",
-                                kindStyles[g.kind]
-                              )}
-                            >
-                              {g.kind}
-                            </span>
-                          </div>
-                          <ul className="mt-3 space-y-2 pl-1">
-                            {g.items.map((item, i) => (
-                              <li
-                                key={i}
-                                className="relative pl-5 text-sm leading-relaxed text-foreground/75 before:absolute before:top-2.5 before:left-0 before:size-1 before:rounded-full before:bg-muted-foreground/50"
-                              >
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
                   </div>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
+                </div>
+
+                <div className="lg:col-span-8">
+                  {entry.highlight ? (
+                    <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">
+                      {entry.highlight}
+                    </p>
+                  ) : null}
+
+                  <div className="mt-8 space-y-8">
+                    {entry.groups.map((g) => (
+                      <div key={g.kind}>
+                        <div className={cn("font-mono text-[11px] tracking-[0.2em] uppercase", kindStyles[g.kind])}>
+                          {g.kind}
+                        </div>
+                        <ul className="mt-3 divide-y divide-border/50 border-t border-border/50">
+                          {g.items.map((item, i) => (
+                            <li key={i} className="py-3 text-[15px] leading-relaxed text-foreground/75">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
       </section>
     </PageShell>
   )

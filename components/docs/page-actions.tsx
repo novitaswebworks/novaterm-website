@@ -111,7 +111,7 @@ export function PageActions({
         </Button>
 
         {dropdownOpen && (
-          <div className="absolute top-full left-0 z-50 mt-1.5 flex w-56 flex-col gap-0.5 rounded-xl border border-white/8 bg-zinc-950 p-1.5 shadow-xl shadow-black/40">
+          <div className="absolute top-full left-0 z-50 mt-1.5 flex w-56 flex-col gap-0.5 rounded-xl border border-border bg-popover p-1.5 shadow-xl shadow-black/20">
             {links.map((link) => (
               <a
                 key={link.label}
@@ -119,7 +119,7 @@ export function PageActions({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setDropdownOpen(false)}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <div className="flex items-center gap-2">
                   <HugeiconsIcon

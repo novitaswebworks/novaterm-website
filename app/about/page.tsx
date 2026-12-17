@@ -1,10 +1,10 @@
-import { CodeIcon, GithubIcon, Mail01Icon } from "@hugeicons/core-free-icons"
+import { GithubIcon, Mail01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { PageHero, PageShell, Prose } from "@/components/site/page-shell"
-import { Button } from "@/components/ui/button"
+import { PageHero, PageShell, Prose, proseColumn } from "@/components/site/page-shell"
+import { cn } from "@/lib/utils"
 import { SITE, VERSION } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default function AboutPage() {
         <h2>What it is</h2>
         <p>
           NovaTerm is a desktop app that combines a terminal, a code editor, a file
-          explorer, a web preview, and an AI workflow. It runs as a single ~7 MB
+          explorer, a web preview, and an AI workflow. It runs as a single sub-10 MB
           binary on macOS, Linux, and Windows.
         </p>
         <p>
@@ -92,29 +92,15 @@ export default function AboutPage() {
         </p>
       </Prose>
 
-      <section className="relative mt-16 px-4 sm:mt-20 sm:px-6">
-        <div className="mx-auto max-w-3xl">
-          <ul className="divide-y divide-border/60 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm">
-            {stack.map((s) => (
-              <li
-                key={s.label}
-                className="flex items-center justify-between gap-4 px-5 py-4"
-              >
-                <div className="flex items-center gap-3">
-                  <HugeiconsIcon
-                    icon={CodeIcon}
-                    className="size-4 text-muted-foreground"
-                    strokeWidth={1.8}
-                  />
-                  <span className="text-sm font-medium">{s.label}</span>
-                </div>
-                <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-                  {s.note}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className={cn(proseColumn, "mt-12")}>
+        <dl className="border-t border-border/60">
+          {stack.map((s) => (
+            <div key={s.label} className="flex items-baseline justify-between gap-4 border-b border-border/60 py-4">
+              <dt className="text-lg font-medium tracking-tight">{s.label}</dt>
+              <dd className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">{s.note}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Prose className="mt-16">
@@ -145,20 +131,16 @@ export default function AboutPage() {
         </p>
       </Prose>
 
-      <section className="relative mt-20 mb-24 px-4 sm:mt-24 sm:mb-32 sm:px-6">
-        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild variant="outline" size="sm" className="rounded-full">
-            <Link href={SITE.github} target="_blank" rel="noreferrer">
-              <HugeiconsIcon icon={GithubIcon} strokeWidth={2} />
-              GitHub
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="sm" className="rounded-full">
-            <Link href="mailto:hello@novitasweb.works">
-              <HugeiconsIcon icon={Mail01Icon} strokeWidth={2} />
-              hello@novitasweb.works
-            </Link>
-          </Button>
+      <section className={cn(proseColumn, "mt-16 mb-24 sm:mb-32")}>
+        <div className="flex flex-wrap gap-3">
+          <Link href={SITE.github} target="_blank" rel="noreferrer" className="vesper-btn-solid">
+            <HugeiconsIcon icon={GithubIcon} strokeWidth={1.8} className="mr-2 size-[18px]" />
+            Star on GitHub
+          </Link>
+          <Link href="mailto:hello@novitasweb.works" className="vesper-btn-ghost">
+            <HugeiconsIcon icon={Mail01Icon} strokeWidth={1.8} className="mr-2 size-[18px]" />
+            hello@novitasweb.works
+          </Link>
         </div>
       </section>
     </PageShell>

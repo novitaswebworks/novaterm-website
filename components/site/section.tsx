@@ -15,11 +15,12 @@ export function Section({
 }: SectionProps) {
   return (
     <section
-      className={cn("relative w-full px-4 py-20 sm:px-6 sm:py-28", className)}
+      className={cn("relative w-full py-20 sm:py-28", className)}
       {...props}
     >
       <div
         className={cn(
+          "px-4 sm:px-6",
           !bleed && "mx-auto w-full max-w-6xl",
           containerClassName
         )}

@@ -1,27 +1,40 @@
+import { getReleaseStats } from "@/lib/github"
 import { Section } from "./section"
 
-const stats = [
-  { value: "< 10MB", label: "App size" },
-  { value: "~300ms", label: "Cold start" },
-  { value: "No telemetry", label: "Ever" },
-  { value: "Apache-2.0", label: "Open source" },
-]
+export async function Stats() {
+  const live = await getReleaseStats()
+  const stats = [
+    ...(live
+      ? [
+          { value: live.downloads.toLocaleString("en-US"), label: "Downloads" },
+          { value: String(live.releases), label: "Releases shipped" },
+        ]
+      : [
+          { value: "0", label: "Telemetry calls" },
+          { value: "Apache-2.0", label: "Open source" },
+        ]),
+    { value: "< 10 MB", label: "App size" },
+    { value: "~300 ms", label: "Cold start" },
+  ]
 
-export function Stats() {
   return (
     <Section className="!py-12 sm:!py-16">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-primary/20 bg-primary/20 md:grid-cols-4 shadow-[0_0_40px_color-mix(in_srgb,var(--primary)_10%,transparent)]">
+      <dl className="grid grid-cols-2 border-y border-border/60 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="group bg-background/90 backdrop-blur-md px-6 py-10 text-center transition-all duration-300 hover:bg-background/60 hover:scale-[1.02] hover:z-10 hover:shadow-[0_0_20px_color-mix(in_srgb,var(--primary)_30%,transparent)] border border-transparent hover:border-primary/30 rounded-lg">
-            <div className="font-mono text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent sm:text-4xl drop-shadow-sm transition-transform duration-300 group-hover:scale-105">
-              {s.value}
-            </div>
-            <div className="mt-3 text-xs tracking-wider text-muted-foreground uppercase font-semibold group-hover:text-primary transition-colors duration-300">
-              {s.label}
-            </div>
+          <div
+            key={s.label}
+            className="flex flex-col gap-3 border-border/60 px-5 py-8 odd:border-r md:border-r md:last:border-r-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0"
+          >
+            <dt className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">{s.label}</dt>
+            <dd className="text-3xl font-medium tracking-[-0.03em] text-foreground tabular-nums sm:text-4xl">{s.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
+      {live ? (
+        <p className="mt-4 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+          Live from GitHub releases
+        </p>
+      ) : null}
     </Section>
   )
 }

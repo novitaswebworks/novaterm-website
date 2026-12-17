@@ -44,3 +44,30 @@ export function formatStars(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
   return String(n)
 }
+
+export type ReleaseStats = { downloads: number; releases: number }
+
+/** Total asset downloads across GitHub releases. Null when GitHub is unreachable or rate-limited. */
+export async function getReleaseStats(): Promise<ReleaseStats | null> {
+  try {
+    // shortcut: reads only the newest 100 releases, page through `Link` headers once there are more
+    const res = await fetch(`https://api.github.com/repos/${REPO_PATH}/releases?per_page=100`, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "novaterm-website",
+        ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+      },
+      next: { revalidate: 600 },
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { assets?: { download_count?: number }[] }[]
+    if (!Array.isArray(data)) return null
+    const downloads = data.reduce(
+      (sum, r) => sum + (r.assets ?? []).reduce((s, a) => s + (a.download_count ?? 0), 0),
+      0
+    )
+    return { downloads, releases: data.length }
+  } catch {
+    return null
+  }
+}

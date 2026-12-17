@@ -6,12 +6,13 @@ import { motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
 import * as React from "react"
+import { ViewTransition } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { SITE } from "@/lib/site"
-import { cn } from "@/lib/utils"
 import { ThemeToggle } from "./theme-toggle"
+import { cn } from "@/lib/utils"
 
 const navLinks = [
   { href: "/#features", label: "Features" },
@@ -38,10 +39,11 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
   }, [])
 
   return (
+    <ViewTransition name="site-header">
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "py-2" : "py-4"
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        scrolled ? "border-border/60 bg-background/90 py-3" : "border-transparent py-5"
       )}
     >
       <div
@@ -80,7 +82,7 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
                   rawStars != null ? `${rawStars} GitHub stars` : "GitHub stars"
                 }
                 className={cn(
-                  "group ml-1 hidden items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-2.5 py-1 font-mono text-[11px] tracking-tight text-foreground/80 backdrop-blur-md transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
+                  "group ml-1 hidden items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-2.5 py-1 font-mono text-[11px] tracking-tight text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
                 )}
               >
                 <HugeiconsIcon
@@ -95,12 +97,12 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex rounded-full border border-white/10 bg-black/20 px-2 py-1.5 shadow-lg shadow-black/40 backdrop-blur-xl dark:border-white/[0.08] dark:bg-white/5">
+        <nav className="hidden items-center gap-7 md:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground/70 transition-all hover:bg-white/10 hover:text-foreground dark:hover:bg-white/10"
+              className="link-draw font-mono text-[11px] tracking-[0.16em] text-foreground/60 uppercase hover:text-foreground"
             >
               {l.label}
             </Link>
@@ -109,7 +111,7 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
             href={SITE.github}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full px-4 py-2 text-sm font-medium text-foreground/70 transition-all hover:bg-white/10 hover:text-foreground dark:hover:bg-white/10"
+            className="link-draw font-mono text-[11px] tracking-[0.16em] text-foreground/60 uppercase hover:text-foreground"
           >
             GitHub
           </Link>
@@ -117,8 +119,7 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="#download" className="vesper-btn-solid hidden sm:inline-flex rounded-full">
-            <HugeiconsIcon icon={GithubIcon} strokeWidth={2} className="mr-2" />
+          <Link href="/#download" className="vesper-btn-solid hidden !h-9 sm:inline-flex">
             Download
           </Link>
 
@@ -131,7 +132,7 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
             </SheetTrigger>
             <SheetContent 
               side="right" 
-              className="w-full sm:w-[400px] bg-background/80 backdrop-blur-2xl border-l border-white/10 dark:bg-zinc-950/80 p-6 flex flex-col"
+              className="w-full sm:w-[400px] bg-background border-l border-border p-6 flex flex-col"
             >
               <SheetHeader className="p-0 mb-8 text-left">
                 <SheetTitle className="flex items-center gap-2.5">
@@ -170,7 +171,7 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
               
               <div className="mt-auto border-t border-border/50 pt-6 pb-4">
                 <Button asChild size="lg" className="w-full rounded-full shadow-[0_0_20px_color-mix(in_srgb,var(--primary)_20%,transparent)]">
-                  <Link href="#download" onClick={() => setIsOpen(false)}>
+                  <Link href="/#download" onClick={() => setIsOpen(false)}>
                     <HugeiconsIcon icon={GithubIcon} strokeWidth={2} className="mr-2" />
                     Download Now
                   </Link>
@@ -181,5 +182,6 @@ export function HeaderShell({ stars, rawStars }: HeaderShellProps) {
         </div>
       </div>
     </header>
+    </ViewTransition>
   )
 }

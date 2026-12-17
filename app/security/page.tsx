@@ -3,8 +3,8 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { PageHero, PageShell, Prose } from "@/components/site/page-shell"
-import { Button } from "@/components/ui/button"
+import { PageHero, PageShell, Prose, proseColumn } from "@/components/site/page-shell"
+import { cn } from "@/lib/utils"
 import { SITE, VERSION } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -43,13 +43,11 @@ export default function SecurityPage() {
         }
       />
 
-      <div className="mx-auto mb-10 flex max-w-3xl items-center justify-center px-4 sm:px-6">
-        <Button asChild size="sm" className="rounded-full">
-          <Link href="mailto:security@novaterm.app">
-            <HugeiconsIcon icon={Mail01Icon} strokeWidth={2} />
-            security@novaterm.app
-          </Link>
-        </Button>
+      <div className={cn(proseColumn, "mb-14")}>
+        <Link href="mailto:security@novaterm.app" className="vesper-btn-solid">
+          <HugeiconsIcon icon={Mail01Icon} strokeWidth={1.8} className="mr-2 size-[18px]" />
+          Report to security@novaterm.app
+        </Link>
       </div>
 
       <Prose>
@@ -164,8 +162,8 @@ export default function SecurityPage() {
         </ul>
       </Prose>
 
-      <section className="relative mt-16 mb-24 px-4 sm:mt-20 sm:mb-32 sm:px-6">
-        <div className="mx-auto flex max-w-3xl items-center justify-center gap-3 text-sm text-muted-foreground">
+      <section className={cn(proseColumn, "mt-16 mb-24 sm:mb-32")}>
+        <div className="flex items-center gap-3 border-t border-border/60 pt-6 text-sm text-muted-foreground">
           <HugeiconsIcon
             icon={ShieldUserIcon}
             className="size-4"

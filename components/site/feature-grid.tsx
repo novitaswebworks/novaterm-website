@@ -15,7 +15,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { Section, SectionEyebrow, SectionHeading } from "./section"
-import { SpotlightCard } from "./spotlight-card"
 
 const items = [
   { icon: CpuIcon, title: "Enterprise Vaults", desc: "1-click AWS Secrets Manager sync injected natively into PTY without touching disk." },
@@ -38,27 +37,21 @@ const items = [
 
 export function FeatureGrid() {
   return (
-    <Section id="more">
-      <div className="mx-auto max-w-3xl">
-        <SectionEyebrow>Toolkit</SectionEyebrow>
+    <Section id="features">
+      <div className="max-w-3xl">
+        <SectionEyebrow>04 / Toolkit</SectionEyebrow>
         <SectionHeading>More built in. No plugins required.</SectionHeading>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border/60 bg-border/60 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((it) => (
-          <SpotlightCard key={it.title} className="p-8 backdrop-blur-md transition-all duration-500 hover:scale-[1.02] hover:border-primary/50 hover:shadow-[0_0_30px_color-mix(in_srgb,var(--primary)_20%,transparent)]">
-            <div className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-[0_0_15px_color-mix(in_srgb,var(--primary)_50%,transparent)]">
-              <HugeiconsIcon icon={it.icon} className="size-5" strokeWidth={1.8} />
-            </div>
-            <div className="mt-6 text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
-              {it.title}
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {it.desc}
-            </p>
-          </SpotlightCard>
+          <li key={it.title} className="group bg-background p-7 transition-colors duration-300 hover:bg-muted/60">
+            <HugeiconsIcon icon={it.icon} className="size-5 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.6} />
+            <div className="mt-8 text-[15px] font-medium tracking-tight text-foreground transition-transform duration-300 group-hover:translate-x-1">{it.title}</div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   )
 }

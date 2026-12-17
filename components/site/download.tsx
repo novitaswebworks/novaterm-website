@@ -122,7 +122,7 @@ export function Download() {
       />
       <div className="relative grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionEyebrow>06 - Download · v{VERSION}</SectionEyebrow>
+          <SectionEyebrow>06 / Download · v{VERSION}</SectionEyebrow>
           <SectionHeading className="mt-3">
             Pick a build. Run it.
           </SectionHeading>
@@ -131,7 +131,7 @@ export function Download() {
             checksums published with every tag.
           </p>
 
-          <div className="mt-8 rounded-3xl border-2 border-primary/20 bg-primary/10 p-6 backdrop-blur-md shadow-[0_0_30px_color-mix(in_srgb,var(--primary)_15%,transparent)] hover:shadow-[0_0_40px_color-mix(in_srgb,var(--primary)_25%,transparent)] transition-shadow duration-300">
+          <div className="mt-8 rounded-xl border border-border/70 bg-card p-6">
             <div className="font-mono text-[11px] tracking-[0.18em] text-primary font-bold uppercase">
               Recommended
             </div>
@@ -161,7 +161,7 @@ export function Download() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-3xl border border-primary/10 bg-background/80 backdrop-blur-md shadow-2xl">
+          <div className="overflow-hidden rounded-3xl border border-primary/10 bg-background/80 shadow-2xl">
             {platforms.map((p, i) => (
               <div
                 key={p.id}

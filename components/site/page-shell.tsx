@@ -28,39 +28,37 @@ export function PageHero({
   className?: string
 }) {
   return (
-    <section
-      className={cn(
-        "relative isolate overflow-hidden pt-36 pb-12 sm:pt-44 sm:pb-16",
-        className
-      )}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[50vh] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.05),transparent_70%)]"
-      />
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <section className={cn("relative pt-36 pb-14 sm:pt-44 sm:pb-20", className)}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="border-b border-border/60 pb-12">
         {eyebrow ? (
-          <div className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+          <div className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
             {eyebrow}
           </div>
         ) : null}
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl">
+        <h1 className="mt-6 max-w-4xl text-5xl leading-[0.95] font-medium tracking-[-0.05em] text-balance sm:text-7xl md:text-8xl">
           {title}
         </h1>
-        {lead ? (
-          <p className="mx-auto mt-6 max-w-2xl text-base text-balance text-foreground/70 sm:text-lg">
-            {lead}
-          </p>
-        ) : null}
-        {meta ? (
-          <div className="mt-6 flex items-center justify-center gap-3 font-mono text-[11px] tracking-[0.12em] text-foreground/60 uppercase">
-            {meta}
-          </div>
-        ) : null}
+        <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          {lead ? (
+            <p className="max-w-xl text-base text-balance text-foreground/70 sm:text-lg">
+              {lead}
+            </p>
+          ) : <span />}
+          {meta ? (
+            <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-foreground/60 uppercase">
+              {meta}
+            </div>
+          ) : null}
+        </div>
+      </div>
       </div>
     </section>
   )
 }
+
+/** Right two-thirds of the page grid: the reading column every text page shares. */
+export const proseColumn = "mx-auto max-w-6xl px-4 sm:px-6 lg:pl-[calc(33.333%+1.5rem)] [&>*]:max-w-3xl"
 
 export function Prose({
   children,
@@ -72,8 +70,12 @@ export function Prose({
   return (
     <div
       className={cn(
-        "prose-novaterm mx-auto max-w-3xl px-4 sm:px-6",
-        "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] sm:[&_h2]:text-3xl",
+        "prose-novaterm",
+        proseColumn,
+        "[counter-reset:section]",
+        "[&_h2]:mt-16 [&_h2]:mb-5 [&_h2]:border-t [&_h2]:border-border/60 [&_h2]:pt-8 [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:tracking-[-0.035em] sm:[&_h2]:text-4xl [&_h2]:[counter-increment:section]",
+        "[&_h2]:before:mb-4 [&_h2]:before:block [&_h2]:before:font-mono [&_h2]:before:text-[11px] [&_h2]:before:tracking-[0.2em] [&_h2]:before:text-primary [&_h2]:before:content-[counter(section,decimal-leading-zero)]",
+        "[&>h2:first-child]:mt-0",
         "[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-[-0.01em]",
         "[&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-foreground/75",
         "[&_ul]:mt-4 [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-muted-foreground/50",

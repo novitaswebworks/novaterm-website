@@ -6,8 +6,8 @@ import Link from "next/link"
 import { SITE, VERSION } from "@/lib/site"
 
 const productLinks = [
-  { label: "Download", href: "#download" },
-  { label: "Features", href: "#features" },
+  { label: "Download", href: "/#download" },
+  { label: "Features", href: "/#features" },
   { label: "Changelog", href: "/changelog" },
   { label: "About", href: "/about" },
 ]
@@ -28,7 +28,7 @@ const communityLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-border/50 bg-muted/20">
+    <footer className="relative overflow-hidden border-t border-border/50">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5">
@@ -54,6 +54,12 @@ export function SiteFooter() {
         <FooterCol title="Product" links={productLinks} />
         <FooterCol title="Legal" links={legalLinks} />
         <FooterCol title="Community" links={communityLinks} />
+      </div>
+
+      <div aria-hidden className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="text-[19.5vw] leading-[0.8] font-medium tracking-[-0.07em] text-foreground/[0.07] select-none lg:text-[13.5rem]">
+          {SITE.name}
+        </div>
       </div>
 
       <div className="border-t border-border/50">
@@ -117,14 +123,14 @@ function FooterCol({
 }) {
   return (
     <div>
-      <div className="text-sm font-semibold tracking-tight">{title}</div>
+      <div className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">{title}</div>
       <ul className="mt-4 space-y-2.5 text-sm">
         {links.map((l) => (
           <li key={l.label}>
             <Link
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="link-draw text-foreground/80 hover:text-primary"
             >
               {l.label}
             </Link>

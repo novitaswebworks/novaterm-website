@@ -40,31 +40,33 @@ const faqs = [
 export function FAQ() {
   return (
     <Section id="faq">
-      <div className="mx-auto max-w-3xl text-center">
-        <SectionEyebrow>FAQ</SectionEyebrow>
+      <div className="grid gap-12 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <SectionEyebrow>07 / FAQ</SectionEyebrow>
         <SectionHeading>Questions, answered.</SectionHeading>
-        <SectionLead className="mx-auto">
+        <SectionLead>
           Still curious? Open a discussion on GitHub - we&apos;re around.
         </SectionLead>
       </div>
 
-      <div className="mx-auto mt-12 max-w-3xl">
+      <div className="lg:col-span-8">
         <Accordion
           type="single"
           collapsible
-          className="flex flex-col gap-4 rounded-none border-none bg-transparent"
+          className="flex flex-col rounded-none border-t border-border/60 bg-transparent"
         >
           {faqs.map((f, i) => (
-            <AccordionItem key={i} value={`item-${i}`} className="rounded-2xl border border-white/10 bg-black/20 px-2 backdrop-blur-md transition-all hover:bg-black/40 data-[state=open]:bg-black/40 data-[state=open]:border-primary/30">
-              <AccordionTrigger className="text-foreground/90 hover:text-white transition-colors text-lg font-medium py-5 px-4 text-left">
+            <AccordionItem key={i} value={`item-${i}`} className="border-b border-border/60">
+              <AccordionTrigger className="py-6 text-left text-lg font-medium tracking-tight text-foreground/90 transition-colors hover:text-primary hover:no-underline">
                 {f.q}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground/90 leading-relaxed text-base px-4 pb-6 pt-2">
+              <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-muted-foreground">
                 {f.a}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
+      </div>
       </div>
     </Section>
   )

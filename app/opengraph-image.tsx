@@ -6,6 +6,9 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 export const alt = `${SITE.name} - ${SITE.tagline}`
 
+const PHOSPHOR = "#5cf08f"
+const MUTED = "#9a9890"
+
 export default function OG() {
   return new ImageResponse(
     <div
@@ -15,144 +18,72 @@ export default function OG() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "68px 76px",
-        background: "#080c14",
-        backgroundImage:
-          "radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 45%), radial-gradient(circle at 82% 82%, rgba(99, 102, 241, 0.20) 0%, transparent 45%), radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 60%)",
-        color: "white",
+        padding: "60px 72px",
+        background: "#0c0c0b",
+        // hairline column guides, as on the site
+        backgroundImage: "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px)",
+        backgroundSize: "264px 100%",
+        color: "#f3f2ee",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
-      {/* Top Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <img
-            src={LOGO_DATA_URL}
-            width={64}
-            height={64}
-            alt="NovaTerm Logo"
-            style={{
-              borderRadius: 16,
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.5)",
-            }}
-          />
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ display: "flex", fontSize: 38, fontWeight: 800, letterSpacing: -1, color: "#ffffff" }}>
-              {SITE.name}
-            </span>
-            <span
-              style={{
-                display: "flex",
-                padding: "4px 12px",
-                borderRadius: 999,
-                background: "rgba(56, 189, 248, 0.12)",
-                border: "1px solid rgba(56, 189, 248, 0.32)",
-                fontSize: 15,
-                fontWeight: 600,
-                color: "#38bdf8",
-                letterSpacing: 0.5,
-              }}
-            >
-              {`v${VERSION}`}
-            </span>
-          </div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <img src={LOGO_DATA_URL} width={52} height={52} alt="" style={{ borderRadius: 12 }} />
+          <span style={{ display: "flex", fontSize: 32, fontWeight: 600, letterSpacing: -0.5 }}>{SITE.name}</span>
         </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span
-            style={{
-              display: "flex",
-              padding: "6px 14px",
-              borderRadius: 999,
-              background: "rgba(255, 255, 255, 0.06)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              fontSize: 15,
-              fontWeight: 500,
-              color: "#94a3b8",
-            }}
-          >
-            Apache 2.0 Open Source
-          </span>
-        </div>
-      </div>
-
-      {/* Main Pitch */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 18, width: "100%" }}>
         <div
           style={{
             display: "flex",
-            fontSize: 62,
-            fontWeight: 800,
+            alignItems: "center",
+            gap: 10,
+            padding: "8px 16px",
+            borderRadius: 999,
+            border: "1px solid rgba(255,255,255,0.16)",
+            fontFamily: "monospace",
+            fontSize: 16,
+            letterSpacing: 2,
+            color: MUTED,
+          }}
+        >
+          <div style={{ display: "flex", width: 8, height: 8, borderRadius: 999, background: PHOSPHOR }} />
+          {`V${VERSION} · APACHE-2.0`}
+        </div>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", fontSize: 92, fontWeight: 600, letterSpacing: -4, lineHeight: 0.95 }}>
+          A workspace you actually
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 96,
+            fontStyle: "italic",
+            fontFamily: "Georgia, serif",
             letterSpacing: -2,
-            lineHeight: 1.1,
-            color: "#f8fafc",
-            maxWidth: 1040,
+            lineHeight: 1.05,
+            color: PHOSPHOR,
           }}
         >
-          The AI-native terminal and developer workspace.
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 23,
-            lineHeight: 1.45,
-            color: "#94a3b8",
-            maxWidth: 960,
-          }}
-        >
-          GPU-accelerated terminal emulator, integrated code editor, Model Context Protocol (MCP), and private local LLMs via Ollama. Built with Rust and Tauri.
+          want to live in.
         </div>
       </div>
 
-      {/* Feature Badges Grid */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", flexWrap: "wrap" }}>
-        {[
-          "Under 10MB App Size",
-          "300ms Cold Start",
-          "Zero Telemetry",
-          "Local LLMs via Ollama",
-          "Model Context Protocol",
-          "SSH & DevContainers",
-        ].map((feat) => (
-          <div
-            key={feat}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "8px 14px",
-              borderRadius: 10,
-              background: "rgba(15, 23, 42, 0.8)",
-              border: "1px solid rgba(56, 189, 248, 0.22)",
-              fontSize: 14,
-              fontWeight: 600,
-              color: "#e2e8f0",
-            }}
-          >
-            {feat}
-          </div>
-        ))}
-      </div>
-
-      {/* Footer / Domain */}
       <div
         style={{
           display: "flex",
-          alignItems: "center",
           justifyContent: "space-between",
-          borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+          borderTop: "1px solid rgba(255,255,255,0.12)",
           paddingTop: 22,
+          fontFamily: "monospace",
           fontSize: 18,
-          color: "#64748b",
-          width: "100%",
+          letterSpacing: 2,
+          color: MUTED,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ display: "flex", color: "#38bdf8", fontWeight: 600 }}>{SITE.domain}</span>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ display: "flex" }}>macOS (Universal) · Linux · Windows</span>
-        </div>
+        <span style={{ display: "flex" }}>TERMINAL · EDITOR · AI COMPOSER</span>
+        <span style={{ display: "flex", color: "#f3f2ee" }}>{SITE.domain}</span>
       </div>
     </div>,
     { ...size }
